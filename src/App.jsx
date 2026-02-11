@@ -4,12 +4,16 @@ import { useProductConfig } from './hooks/useProductConfig'
 import businessCards from './schema/example-product.json'
 import flyers from './schema/flyers.json'
 import jacket from './schema/jacket.json'
+import polo from './schema/polo.json'
 
 // Simulating a database/API Map
 const PRODUCT_Database = {
     '123': businessCards,
     '456': flyers,
-    '789': jacket
+    '123': businessCards,
+    '456': flyers,
+    '789': jacket,
+    'polo': polo
 }
 
 function App({ productId, initialImage }) {
@@ -31,7 +35,7 @@ function App({ productId, initialImage }) {
 }
 
 function ProductConfigurator({ initialProduct, initialImage }) {
-    const { product, selections, totalPrice, selectOption } = useProductConfig(initialProduct);
+    const { product, selections, totalPrice, selectOption, updateOptionQuantity } = useProductConfig(initialProduct);
 
     if (!product) return null;
 
@@ -100,7 +104,9 @@ function ProductConfigurator({ initialProduct, initialImage }) {
 
                 {/* Price Display */}
                 <div>
-                    <div className="text-sm text-gray-500 font-medium">Starting at <span className="text-red-600 text-3xl font-bold">{product.currency}{product.basePrice}</span></div>
+                    {product.basePrice > 0 && (
+                        <div className="text-sm text-gray-500 font-medium">Starting at <span className="text-red-600 text-3xl font-bold">{product.currency}{product.basePrice}</span></div>
+                    )}
                     <div className="mt-1 text-sm text-gray-700">
                         Total: <span className="text-blue-600 text-xl font-bold">{product.currency}{totalPrice.toFixed(2)}</span>
                     </div>
@@ -247,7 +253,52 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                             )
                         }
 
-                        // 4. FALLBACK (Pills)
+                        // 4. RENDER QUANTITY MATRIX
+                        if (attr.type === 'quantity-matrix') {
+                            return (
+                                <div key={attr.id} className="mb-8">
+                                    <label className="font-bold text-gray-900 text-lg block mb-4 border-b pb-2">{attr.label}</label>
+                                    <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                                        {attr.options.map(opt => {
+                                            const currentQty = selections[attr.id]?.[opt.id] || '';
+                                            return (
+                                                <div key={opt.id} className="flex flex-col items-center">
+                                                    <div className="font-regular text-gray-700 mb-0.5 text-sm">{opt.label}</div>
+                                                    <div className="text-green-600 font-bold text-xs mb-1">
+                                                        {product.currency}{opt.price}
+                                                    </div>
+                                                    <input
+                                                        type="number"
+                                                        min="0"
+                                                        placeholder="0"
+                                                        value={currentQty}
+                                                        onChange={(e) => {
+                                                            let val = e.target.value;
+                                                            if (val === '') {
+                                                                updateOptionQuantity(attr.id, opt.id, '');
+                                                                return;
+                                                            }
+                                                            let numVal = parseInt(val);
+                                                            if (numVal > opt.stock) {
+                                                                numVal = opt.stock;
+                                                            }
+                                                            if (numVal < 0) numVal = 0;
+                                                            updateOptionQuantity(attr.id, opt.id, numVal.toString());
+                                                        }}
+                                                        className="w-full border border-gray-300 rounded p-1 text-center text-lg focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all font-bold text-gray-900"
+                                                    />
+                                                    <div className="text-[10px] text-gray-400 mt-1 font-medium">
+                                                        Stock: {opt.stock}
+                                                    </div>
+                                                </div>
+                                            )
+                                        })}
+                                    </div>
+                                </div>
+                            )
+                        }
+
+                        // 5. FALLBACK (Pills)
                         return (
                             <div key={attr.id} className="mb-4">
                                 <label className="font-bold text-gray-900 text-sm block mb-2 uppercase">{attr.label}</label>

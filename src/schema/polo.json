@@ -1,0 +1,123 @@
+{
+    "id": "polo-shirt-001",
+    "sku": "POLO-PREMIUM-001",
+    "name": "Polo Premium Personalizado",
+    "rating": 4.9,
+    "reviews": 85,
+    "description": "Polos de alta calidad con bordado personalizado. Elige tus tallas y cantidades.",
+    "basePrice": 0,
+    "currency": "$",
+    "attributes": [
+        {
+            "id": "model",
+            "label": "Modelo y Color",
+            "type": "image-grid",
+            "options": [
+                {
+                    "id": "white-model",
+                    "label": "Blanco Clásico",
+                    "priceDisplay": "0.00",
+                    "image": "https://placehold.co/600x750/ffffff/000000?text=Blanco+Clasico",
+                    "stock": "Disponible",
+                    "priceMod": 0
+                },
+                {
+                    "id": "black-model",
+                    "label": "Negro Elegante",
+                    "priceDisplay": "0.00",
+                    "image": "https://placehold.co/600x750/000000/ffffff?text=Negro+Elegante",
+                    "stock": "Disponible",
+                    "priceMod": 0
+                },
+                {
+                    "id": "navy-model",
+                    "label": "Azul Navy",
+                    "priceDisplay": "0.00",
+                    "image": "https://placehold.co/600x750/1e3a8a/ffffff?text=Azul+Navy",
+                    "stock": "Pocos",
+                    "priceMod": 0
+                },
+                {
+                    "id": "red-model",
+                    "label": "Rojo Urbano",
+                    "priceDisplay": "0.00",
+                    "image": "https://placehold.co/600x750/dc2626/ffffff?text=Rojo+Urbano",
+                    "stock": "Disponible",
+                    "priceMod": 0
+                }
+            ],
+            "default": "white-model"
+        },
+        {
+            "id": "quantity-matrix",
+            "label": "Cantidad por Talla",
+            "type": "quantity-matrix",
+            "options": [
+                {
+                    "id": "S",
+                    "label": "S",
+                    "price": 35.00,
+                    "stock": 565
+                },
+                {
+                    "id": "M",
+                    "label": "M",
+                    "price": 35.00,
+                    "stock": 1069
+                },
+                {
+                    "id": "L",
+                    "label": "L",
+                    "price": 35.00,
+                    "stock": 1083
+                },
+                {
+                    "id": "XL",
+                    "label": "XL",
+                    "price": 35.00,
+                    "stock": 935
+                },
+                {
+                    "id": "2XL",
+                    "label": "2XL",
+                    "price": 40.00,
+                    "stock": 293
+                },
+                {
+                    "id": "3XL",
+                    "label": "3XL",
+                    "price": 40.00,
+                    "stock": 141
+                }
+            ]
+        },
+        {
+            "id": "embroidery",
+            "label": "Tipo de Bordado",
+            "type": "pill",
+            "options": [
+                {
+                    "id": "none",
+                    "label": "Sin Bordado",
+                    "priceMod": 0
+                },
+                {
+                    "id": "chest",
+                    "label": "Pecho Izquierdo",
+                    "priceMod": 5.00
+                },
+                {
+                    "id": "back",
+                    "label": "Espalda",
+                    "priceMod": 8.00
+                },
+                {
+                    "id": "both",
+                    "label": "Pecho y Espalda",
+                    "priceMod": 12.00
+                }
+            ],
+            "default": "none"
+        }
+    ]
+}
