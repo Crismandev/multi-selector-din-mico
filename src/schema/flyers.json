@@ -1,0 +1,93 @@
+{
+    "id": "flyers-a5",
+    "name": "Flyers A5 Publicitarios",
+    "basePrice": 45.00,
+    "currency": "€",
+    "attributes": [
+        {
+            "id": "paper",
+            "label": "Grosor del Papel",
+            "type": "card",
+            "options": [
+                {
+                    "id": "135",
+                    "label": "135g Estándar",
+                    "priceMod": 0,
+                    "description": "Ideal para buzoneo masivo."
+                },
+                {
+                    "id": "170",
+                    "label": "170g Superior",
+                    "priceMod": 5.00,
+                    "description": "Mayor cuerpo y rigidez."
+                },
+                {
+                    "id": "250",
+                    "label": "250g Premium",
+                    "priceMod": 12.00,
+                    "description": "Cartulina ligera, alta calidad."
+                }
+            ],
+            "default": "135"
+        },
+        {
+            "id": "finish",
+            "label": "Acabado",
+            "type": "radio",
+            "options": [
+                {
+                    "id": "none",
+                    "label": "Sin Plastificar",
+                    "priceMod": 0
+                },
+                {
+                    "id": "gloss",
+                    "label": "Plastificado Brillo",
+                    "priceMod": 15.00
+                },
+                {
+                    "id": "matte",
+                    "label": "Plastificado Mate",
+                    "priceMod": 15.00
+                }
+            ],
+            "default": "none"
+        },
+        {
+            "id": "quantity",
+            "label": "Tirada",
+            "type": "pill",
+            "options": [
+                {
+                    "id": "1000",
+                    "label": "1000 un.",
+                    "priceMod": 0
+                },
+                {
+                    "id": "2500",
+                    "label": "2500 un.",
+                    "priceMod": 30
+                },
+                {
+                    "id": "5000",
+                    "label": "5000 un.",
+                    "priceMod": 55
+                }
+            ],
+            "default": "1000"
+        }
+    ],
+    "compatibilityRules": [
+        {
+            "trigger": {
+                "attributeId": "paper",
+                "valueId": "135"
+            },
+            "incompatible": {
+                "attributeId": "finish",
+                "valueId": "matte"
+            },
+            "message": "El papel de 135g es demasiado fino para el plastificado mate."
+        }
+    ]
+}

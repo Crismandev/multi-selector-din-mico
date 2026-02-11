@@ -1,0 +1,54 @@
+---
+config:
+  layout: fixed
+---
+flowchart TB
+ subgraph FRONTEND["CAPA DE EXPERIENCIA (Usuario)"]
+        UI["Interfaz de Selección Matriz/Multiselector"]
+        ValidationUI["Feedback de Validación Visual Inmediata"]
+  end
+ subgraph CORE["MOTOR DE CONFIGURACIÓN DINÁMICA"]
+        RulesEngine("Motor de Reglas de Compatibilidad")
+        SKUBuilder@{ label: "Generador de 'SKU Virtual' Dinámico" }
+  end
+ subgraph BACKEND["SERVICIOS Y DATOS"]
+        PIM[("PIM / Catálogo de Componentes Variables")]
+        Inventory[("Inventario en Tiempo Real - ERP")]
+        PricingService("Servicio de Precios Dinámicos")
+        OrderDB[("Base de Datos de Pedidos - OMS")]
+  end
+    UI -- "1. Selección Múltiple (Raw Data)" --> RulesEngine
+    RulesEngine -- "2a. Consulta de Restricciones" --> PIM
+    PIM -- "2b. Reglas de Productos" --> RulesEngine
+    RulesEngine -- "3. Selección Validada" --> SKUBuilder
+    RulesEngine -. ❌ Incompatible (Feedback) .-> ValidationUI
+    ValidationUI -.-> UI
+    SKUBuilder -- "4. Consultar Disponibilidad de Componentes" --> Inventory
+    Inventory -- "5. Bloqueo Temporal de Stock (Soft Reserve)" --> SKUBuilder
+    SKUBuilder -- "6. Solicitar Cálculo de Costo Total" --> PricingService
+    PricingService -- "7. Precio Final Dinámico" --> SKUBuilder
+    SKUBuilder -- "8. Configuración Final OK" --> UI
+    UI -- "9. Confirmar Pedido (Checkout)" --> OrderDB
+    UI -.- C1@{ label: "🦉 Dr. Kernel dice: 'El desafío aquí no es mostrar opciones, sino gestionar las 50,000 permutaciones posibles sin colgar el navegador. La UI debe ser 'tonta' y delegar la lógica compleja al backend inmediatamente.'" }
+    RulesEngine -.- C2@{ label: "🦉 Dr. Kernel dice: 'Este es el corazón crítico. Si el Usuario selecciona la Opción A y la B, el motor debe saber en milisegundos que la Opción C queda invalidada. Sin esto, vendemos productos imposibles de fabricar.'" }
+    Inventory -.- C3@{ label: "🦉 Dr. Kernel dice: 'Atención a la 'condición de carrera'. En productos variables, no reservamos un producto final, reservamos sus componentes constituyentes. El bloqueo temporal (Soft Reserve) es vital para evitar sobrevender una pieza crítica.'" }
+
+    SKUBuilder@{ shape: rounded}
+    C1@{ shape: rect}
+    C2@{ shape: rect}
+    C3@{ shape: rect}
+     UI:::frontend
+     ValidationUI:::frontend
+     RulesEngine:::engine
+     SKUBuilder:::engine
+     PIM:::backend
+     Inventory:::backend
+     PricingService:::backend
+     OrderDB:::backend
+     C1:::cartoon
+     C2:::cartoon
+     C3:::cartoon
+    classDef frontend fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b
+    classDef engine fill:#fff3e0,stroke:#f57c00,stroke-width:3px,color:#e65100
+    classDef backend fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#1b5e20
+    classDef cartoon fill:#fff,stroke:none,font-style:italic,color:#555

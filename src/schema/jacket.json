@@ -1,0 +1,85 @@
+{
+    "id": "jacket-exp52bmr",
+    "sku": "EXP52BMR",
+    "name": "Independent Trading Co. Lightweight Bomber Jacket",
+    "rating": 3.8,
+    "reviews": 5,
+    "description": "Una chaqueta bomber ligera y versátil, perfecta para bordado y uso corporativo.",
+    "basePrice": 37.61,
+    "currency": "$",
+    "attributes": [
+        {
+            "id": "color",
+            "label": "Color",
+            "type": "color",
+            "options": [
+                {
+                    "id": "black",
+                    "label": "Black",
+                    "hex": "#1a1a1a",
+                    "priceMod": 0
+                },
+                {
+                    "id": "army",
+                    "label": "Army",
+                    "hex": "#5e6052",
+                    "priceMod": 0
+                },
+                {
+                    "id": "stripe",
+                    "label": "Black/White Stripe",
+                    "hex": "#333",
+                    "pattern": "stripe",
+                    "priceMod": 2.50
+                }
+            ],
+            "default": "black"
+        },
+        {
+            "id": "size",
+            "label": "Quantity / Size",
+            "type": "rich-grid",
+            "options": [
+                {
+                    "id": "s",
+                    "label": "S",
+                    "priceDisplay": "37.61",
+                    "stock": 583
+                },
+                {
+                    "id": "m",
+                    "label": "M",
+                    "priceDisplay": "37.61",
+                    "stock": 1097
+                },
+                {
+                    "id": "l",
+                    "label": "L",
+                    "priceDisplay": "37.61",
+                    "stock": 1130
+                },
+                {
+                    "id": "xl",
+                    "label": "XL",
+                    "priceDisplay": "37.61",
+                    "stock": 962
+                },
+                {
+                    "id": "2xl",
+                    "label": "2XL",
+                    "priceDisplay": "42.83",
+                    "stock": 298,
+                    "priceMod": 5.22
+                },
+                {
+                    "id": "3xl",
+                    "label": "3XL",
+                    "priceDisplay": "42.83",
+                    "stock": 143,
+                    "priceMod": 5.22
+                }
+            ],
+            "default": "m"
+        }
+    ]
+}

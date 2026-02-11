@@ -1,0 +1,120 @@
+{
+    "id": "business-cards-001",
+    "sku": "BUS-CARD-Design-001",
+    "name": "Tarjetas de Visita Premium",
+    "rating": 4.8,
+    "reviews": 124,
+    "description": "Elige una de nuestras plantillas premium para tus tarjetas de visita.",
+    "basePrice": 15.00,
+    "currency": "$",
+    "attributes": [
+        {
+            "id": "design",
+            "label": "Elige tu Diseño",
+            "type": "image-grid",
+            "options": [
+                {
+                    "id": "design-1",
+                    "label": "Minimalista",
+                    "priceDisplay": "15.00",
+                    "image": "https://placehold.co/600x750/2563eb/ffffff?text=Minimalista",
+                    "stock": "Disponible",
+                    "priceMod": 0
+                },
+                {
+                    "id": "design-2",
+                    "label": "Corporativo",
+                    "priceDisplay": "20.00",
+                    "image": "https://placehold.co/600x750/dc2626/ffffff?text=Corporativo",
+                    "stock": "Disponible",
+                    "priceMod": 5
+                },
+                {
+                    "id": "design-3",
+                    "label": "Creativo",
+                    "priceDisplay": "20.00",
+                    "image": "https://placehold.co/600x750/16a34a/ffffff?text=Creativo",
+                    "stock": "Pocos",
+                    "priceMod": 5
+                },
+                {
+                    "id": "design-4",
+                    "label": "Gold Edition",
+                    "priceDisplay": "35.00",
+                    "image": "https://placehold.co/600x750/d97706/ffffff?text=Gold+Lux",
+                    "stock": "Agotado",
+                    "priceMod": 20,
+                    "disabled": true
+                }
+            ],
+            "default": "design-1"
+        },
+        {
+            "id": "quantity",
+            "label": "Cantidad",
+            "type": "pill",
+            "options": [
+                {
+                    "id": "100",
+                    "label": "100",
+                    "priceMod": 0
+                },
+                {
+                    "id": "250",
+                    "label": "250",
+                    "priceMod": 10
+                },
+                {
+                    "id": "500",
+                    "label": "500",
+                    "priceMod": 20
+                }
+            ],
+            "default": "100"
+        },
+        {
+            "id": "paper",
+            "label": "Tipo de Papel",
+            "type": "pill",
+            "options": [
+                {
+                    "id": "matte",
+                    "label": "Mate 350g",
+                    "priceMod": 0,
+                    "description": "Acabado suave, ideal para escribir."
+                },
+                {
+                    "id": "glossy",
+                    "label": "Brillo 350g",
+                    "priceMod": 2.50,
+                    "description": "Colores vivos y acabado fotográfico."
+                },
+                {
+                    "id": "recycled",
+                    "label": "Reciclado 300g",
+                    "priceMod": 1.00,
+                    "description": "Textura natural y ecológica."
+                }
+            ],
+            "default": "matte"
+        },
+        {
+            "id": "corners",
+            "label": "Acabado de Esquinas",
+            "type": "radio",
+            "options": [
+                {
+                    "id": "square",
+                    "label": "Rectas",
+                    "priceMod": 0
+                },
+                {
+                    "id": "rounded",
+                    "label": "Redondeadas",
+                    "priceMod": 5.00
+                }
+            ],
+            "default": "square"
+        }
+    ]
+}
