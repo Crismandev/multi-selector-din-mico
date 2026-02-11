@@ -166,7 +166,11 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                                                     <div className="p-1.5 bg-white text-center">
                                                         <div className={`font-bold text-[10px] sm:text-xs truncate ${isSelected ? 'text-blue-700' : 'text-gray-800'}`}>{opt.label}</div>
                                                         <div className="text-[10px] text-gray-500 mt-0.5 font-medium leading-none">
-                                                            {product.currency}{opt.priceDisplay}
+                                                            {opt.priceDisplay === '0.00' ? '' : (
+                                                                opt.priceDisplay.startsWith('+')
+                                                                    ? `+ ${product.currency}${opt.priceDisplay.substring(1)}`
+                                                                    : `${product.currency}${opt.priceDisplay}`
+                                                            )}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -310,14 +314,19 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                                                 key={opt.id}
                                                 onClick={() => selectOption(attr.id, opt.id)}
                                                 className={`
-                                                    px-5 py-2.5 text-sm font-bold rounded-md border transition-all
+                                                    px-5 py-2.5 text-sm font-bold rounded-md border transition-all flex items-center justify-center gap-2
                                                     ${isSelected
                                                         ? 'bg-gray-900 text-white border-gray-900 shadow-md'
                                                         : 'bg-white text-gray-700 border-gray-200 hover:border-gray-400 hover:bg-gray-50'
                                                     }
                                                 `}
                                             >
-                                                {opt.label}
+                                                <span>{opt.label}</span>
+                                                {opt.priceMod > 0 && (
+                                                    <span className={`text-xs font-normal ${isSelected ? 'text-gray-300' : 'text-gray-400'}`}>
+                                                        +{product.currency}{opt.priceMod.toFixed(2)}
+                                                    </span>
+                                                )}
                                             </button>
                                         )
                                     })}

@@ -32,18 +32,18 @@
                 {
                     "id": "navy-model",
                     "label": "Azul Navy",
-                    "priceDisplay": "0.00",
+                    "priceDisplay": "+2.00",
                     "image": "https://placehold.co/600x750/1e3a8a/ffffff?text=Azul+Navy",
                     "stock": "Pocos",
-                    "priceMod": 0
+                    "priceMod": 2
                 },
                 {
                     "id": "red-model",
                     "label": "Rojo Urbano",
-                    "priceDisplay": "0.00",
+                    "priceDisplay": "+2.00",
                     "image": "https://placehold.co/600x750/dc2626/ffffff?text=Rojo+Urbano",
                     "stock": "Disponible",
-                    "priceMod": 0
+                    "priceMod": 2
                 }
             ],
             "default": "white-model"
