@@ -9,44 +9,68 @@
     "currency": "$",
     "attributes": [
         {
-            "id": "model",
-            "label": "Modelo y Color",
-            "type": "image-grid",
+            "id": "color",
+            "label": "Choose Color",
+            "type": "color",
             "options": [
                 {
-                    "id": "white-model",
-                    "label": "Blanco Clásico",
-                    "priceDisplay": "0.00",
-                    "image": "https://placehold.co/600x750/ffffff/000000?text=Blanco+Clasico",
-                    "stock": "Disponible",
+                    "id": "white",
+                    "label": "White",
+                    "hex": "#FFFFFF",
+                    "image": "https://customteesprint.com/wp-content/uploads/2026/01/Gildan-Softstyle-Custom-T-Shirt-White.jpeg",
                     "priceMod": 0
                 },
                 {
-                    "id": "black-model",
-                    "label": "Negro Elegante",
-                    "priceDisplay": "0.00",
-                    "image": "https://placehold.co/600x750/000000/ffffff?text=Negro+Elegante",
-                    "stock": "Disponible",
+                    "id": "heather-grey",
+                    "label": "Heather Grey",
+                    "hex": "#9CA3AF",
+                    "image": "https://customteesprint.com/wp-content/uploads/2026/01/Gildan-Softstyle-Custom-T-Shirt-Heather-Grey.jpg",
                     "priceMod": 0
                 },
                 {
-                    "id": "navy-model",
-                    "label": "Azul Navy",
-                    "priceDisplay": "+2.00",
-                    "image": "https://placehold.co/600x750/1e3a8a/ffffff?text=Azul+Navy",
-                    "stock": "Pocos",
+                    "id": "metro-blue",
+                    "label": "Metro Blue",
+                    "hex": "#394F78",
+                    "image": "https://customteesprint.com/wp-content/uploads/2026/01/Gildan-Softstyle-Custom-T-Shirt-metro-blue.jpg",
+                    "priceMod": 0
+                },
+                {
+                    "id": "red",
+                    "label": "Red",
+                    "hex": "#DC2626",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Cotton-Custom-T-Shirt-red.jpeg",
                     "priceMod": 2
                 },
                 {
-                    "id": "red-model",
-                    "label": "Rojo Urbano",
-                    "priceDisplay": "+2.00",
-                    "image": "https://placehold.co/600x750/dc2626/ffffff?text=Rojo+Urbano",
-                    "stock": "Disponible",
-                    "priceMod": 2
+                    "id": "yellow",
+                    "label": "Yellow",
+                    "hex": "#FCD34D",
+                    "image": "https://customteesprint.com/wp-content/uploads/2026/01/Gildan-Heavy-Cotton-Custom-T-Shirt-Yellow.jpeg",
+                    "priceMod": 0
+                },
+                {
+                    "id": "blue-steel",
+                    "label": "Blue Steel",
+                    "hex": "#607D8B",
+                    "image": "https://customteesprint.com/wp-content/uploads/2026/01/Gildan-Heavy-Cotton-Custom-T-Shirt-Blue-Steel.jpeg",
+                    "priceMod": 0
+                },
+                {
+                    "id": "sand",
+                    "label": "Sand",
+                    "hex": "#E5D0AC",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Cotton-Custom-T-Shirt-Sand.jpeg",
+                    "priceMod": 0
+                },
+                {
+                    "id": "safety-green",
+                    "label": "Safety Green",
+                    "hex": "#DFFF00",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Cotton-Custom-T-Shirt-Safety-Green.jpeg",
+                    "priceMod": 0
                 }
             ],
-            "default": "white-model"
+            "default": "white"
         },
         {
             "id": "quantity-matrix",
@@ -56,68 +80,137 @@
                 {
                     "id": "S",
                     "label": "S",
-                    "price": 35.00,
+                    "price": 15.00,
                     "stock": 565
                 },
                 {
                     "id": "M",
                     "label": "M",
-                    "price": 35.00,
+                    "price": 15.00,
                     "stock": 1069
                 },
                 {
                     "id": "L",
                     "label": "L",
-                    "price": 35.00,
+                    "price": 15.00,
                     "stock": 1083
                 },
                 {
                     "id": "XL",
                     "label": "XL",
-                    "price": 35.00,
+                    "price": 15.00,
                     "stock": 935
                 },
                 {
                     "id": "2XL",
                     "label": "2XL",
-                    "price": 40.00,
-                    "stock": 293
+                    "price": 15.00,
+                    "stock": 293,
+                    "priceMod": 3.00
                 },
                 {
                     "id": "3XL",
                     "label": "3XL",
-                    "price": 40.00,
-                    "stock": 141
+                    "price": 15.00,
+                    "stock": 141,
+                    "priceMod": 3.00
                 }
             ]
         },
         {
-            "id": "embroidery",
-            "label": "Tipo de Bordado",
-            "type": "pill",
+            "id": "printing-method",
+            "label": "Printing Method",
+            "type": "printing-method",
             "options": [
                 {
-                    "id": "none",
-                    "label": "Sin Bordado",
+                    "id": "dtf",
+                    "label": "DTF Printing",
+                    "description": "High detail, full color, no minimum.",
+                    "priceDisplay": "+$0.00",
                     "priceMod": 0
                 },
                 {
-                    "id": "chest",
-                    "label": "Pecho Izquierdo",
-                    "priceMod": 5.00
+                    "id": "screen",
+                    "label": "Screen Printing",
+                    "description": "Best for large orders. Min 12.",
+                    "priceDisplay": "+$3.00/ea",
+                    "priceMod": 3,
+                    "minQty": 12
+                }
+            ],
+            "default": "dtf"
+        },
+        {
+            "id": "design-source",
+            "label": "Design",
+            "type": "design-source",
+            "options": [
+                {
+                    "id": "upload",
+                    "label": "Upload Design",
+                    "priceMod": 0
+                },
+                {
+                    "id": "service",
+                    "label": "Free Design Service",
+                    "description": "+ Free Proof",
+                    "priceMod": 0
+                }
+            ],
+            "default": "upload"
+        },
+        {
+            "id": "print-area",
+            "label": "Print Areas",
+            "type": "print-area",
+            "options": [
+                {
+                    "id": "front",
+                    "label": "Only Front",
+                    "position": {
+                        "top": "25%",
+                        "left": "30%",
+                        "width": "40%"
+                    }
                 },
                 {
                     "id": "back",
-                    "label": "Espalda",
-                    "priceMod": 8.00
+                    "label": "Only Back",
+                    "position": {
+                        "top": "25%",
+                        "left": "30%",
+                        "width": "40%"
+                    }
                 },
                 {
-                    "id": "both",
-                    "label": "Pecho y Espalda",
-                    "priceMod": 12.00
+                    "id": "front-back",
+                    "label": "Front & Back",
+                    "position": {
+                        "top": "25%",
+                        "left": "30%",
+                        "width": "40%"
+                    }
+                },
+                {
+                    "id": "left-sleeve",
+                    "label": "Left Sleeve",
+                    "position": {
+                        "top": "35%",
+                        "left": "65%",
+                        "width": "20%"
+                    }
+                },
+                {
+                    "id": "right-sleeve",
+                    "label": "Right Sleeve",
+                    "position": {
+                        "top": "35%",
+                        "left": "15%",
+                        "width": "20%"
+                    }
                 }
             ],
-            "default": "none"
+            "default": "front"
         }
     ]
 }
