@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react'
-import { Star, ShoppingBag, Truck, Ticket, Upload, Check, AlertCircle } from 'lucide-react'
+import { Star, ShoppingBag, Truck, Upload, Check, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react'
 import { useProductConfig } from './hooks/useProductConfig'
 import businessCards from './schema/example-product.json'
 import flyers from './schema/flyers.json'
@@ -18,7 +18,6 @@ function App({ productId, initialImage }) {
     const [loadedProduct, setLoadedProduct] = useState(null)
 
     useEffect(() => {
-        // Simulate API fetch
         setTimeout(() => {
             const data = PRODUCT_Database[productId] || polo
             setLoadedProduct(data)
@@ -43,7 +42,18 @@ function ProductConfigurator({ initialProduct, initialImage }) {
         validationError
     } = useProductConfig(initialProduct);
 
+    // Design upload state
     const [uploadedDesign, setUploadedDesign] = useState(null);
+    const [uploadError, setUploadError] = useState('');
+
+    // Reference logo upload state (for Free Design Service)
+    const [uploadedReference, setUploadedReference] = useState(null);
+    const [referenceError, setReferenceError] = useState('');
+
+    // Extra sleeves state
+    const [showExtra, setShowExtra] = useState(false);
+    const [extraLeftSleeve, setExtraLeftSleeve] = useState(false);
+    const [extraRightSleeve, setExtraRightSleeve] = useState(false);
 
     if (!product) return null;
 
@@ -54,9 +64,8 @@ function ProductConfigurator({ initialProduct, initialImage }) {
         return option ? option.label : '';
     }
 
-    // Dynamic Image Logic:
+    // Dynamic Image Logic
     const currentImage = useMemo(() => {
-        // Check for Color attribute first
         const colorAttr = product.attributes.find(a => a.type === 'color');
         if (colorAttr) {
             const selectedOptionId = selections[colorAttr.id];
@@ -65,8 +74,6 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                 return selectedOption.image;
             }
         }
-
-        // Fallback to image-grid
         const imageAttribute = product.attributes.find(a => a.type === 'image-grid');
         if (imageAttribute) {
             const selectedOptionId = selections[imageAttribute.id];
@@ -78,30 +85,56 @@ function ProductConfigurator({ initialProduct, initialImage }) {
         return initialImage || "https://placehold.co/800x800?text=Product+Default";
     }, [product, selections, initialImage]);
 
-    // Handle File Upload
+    // Handle Design Upload (PNG only)
     const handleFileUpload = (e) => {
-        if (e.target.files && e.target.files[0]) {
-            const url = URL.createObjectURL(e.target.files[0]);
-            setUploadedDesign(url);
+        const file = e.target.files && e.target.files[0];
+        setUploadError('');
+        if (!file) return;
+
+        if (file.type !== 'image/png') {
+            setUploadError('Only PNG files are allowed.');
+            e.target.value = '';
+            return;
         }
+        if (file.size > 5 * 1024 * 1024) {
+            setUploadError('File exceeds 5MB limit.');
+            e.target.value = '';
+            return;
+        }
+        const url = URL.createObjectURL(file);
+        setUploadedDesign(url);
     };
 
-    // Determine Overlay Position based on "Print Area" selection
-    const overlayStyle = useMemo(() => {
-        const printAreaAttr = product.attributes.find(a => a.type === 'print-area');
-        if (!printAreaAttr) return {};
+    // Handle Reference Upload (Free Design Service)
+    const handleReferenceUpload = (e) => {
+        const file = e.target.files && e.target.files[0];
+        setReferenceError('');
+        if (!file) return;
 
-        const selectedId = selections[printAreaAttr.id];
-        const selectedOption = printAreaAttr.options.find(o => o.id === selectedId);
+        if (file.type !== 'image/png') {
+            setReferenceError('Only PNG files are allowed.');
+            e.target.value = '';
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            setReferenceError('File exceeds 5MB limit.');
+            e.target.value = '';
+            return;
+        }
+        const url = URL.createObjectURL(file);
+        setUploadedReference(url);
+    };
 
-        return selectedOption?.position || { top: '25%', left: '30%', width: '40%' };
-    }, [product, selections]);
+    // Calculate extra sleeve price
+    const extraPrice = (extraLeftSleeve ? 3 : 0) + (extraRightSleeve ? 3 : 0);
 
-    // Determine which design to show (Upload vs Default)
+    // Check if a print area is selected
+    const printAreaAttr = product.attributes.find(a => a.type === 'print-area');
+    const isPrintAreaSelected = printAreaAttr && selections[printAreaAttr.id];
+
+    // Design source
     const designSourceAttr = product.attributes.find(a => a.type === 'design-source');
-    const isUploadSelected = designSourceAttr && selections[designSourceAttr.id] === 'upload';
-    const displayDesign = isUploadSelected && uploadedDesign ? uploadedDesign : "https://placehold.co/200x200/transparent/000000?text=LOGO";
-
+    const selectedDesignSource = designSourceAttr ? selections[designSourceAttr.id] : null;
 
     return (
         <div className="font-sans text-gray-800 bg-white p-4 max-w-6xl mx-auto flex flex-col md:flex-row gap-8">
@@ -109,35 +142,12 @@ function ProductConfigurator({ initialProduct, initialImage }) {
             {/* Left Column: Image Area */}
             <div className="md:w-1/2">
                 <div className="bg-gray-100 aspect-square rounded-xl overflow-hidden shadow-inner relative border border-gray-200 sticky top-4">
-                    {/* Base Product Image */}
                     <img
                         key={currentImage}
                         src={currentImage}
                         alt={product.name}
                         className="object-cover w-full h-full animate-fade-in"
                     />
-
-                    {/* Design Overlay */}
-                    {product.attributes.some(a => a.type === 'print-area') && (
-                        <div
-                            className="absolute pointer-events-none border-2 border-dashed border-blue-400/30 bg-blue-50/10 hover:bg-blue-50/20 transition-all duration-500 rounded"
-                            style={{
-                                top: overlayStyle.top,
-                                left: overlayStyle.left,
-                                width: overlayStyle.width,
-                                aspectRatio: '1/1',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center'
-                            }}
-                        >
-                            <img
-                                src={displayDesign}
-                                alt="Design Overlay"
-                                className="w-full h-full object-contain drop-shadow-lg opacity-90"
-                            />
-                        </div>
-                    )}
 
                     {initialImage && !product.attributes.some(a => a.type === 'color' || a.type === 'image-grid') && (
                         <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-xs font-bold text-indigo-600 shadow-sm border border-indigo-100">
@@ -174,10 +184,19 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                 <div className="bg-gray-50 p-4 rounded-lg border border-gray-100">
                     <div className="flex items-baseline justify-between">
                         <span className="text-gray-500 font-medium text-sm">Estimated Total</span>
-                        <span className="text-4xl font-black text-gray-900 tracking-tight">{product.currency}{totalPrice.toFixed(2)}</span>
+                        <span className="text-4xl font-black text-gray-900 tracking-tight">
+                            {product.currency}{(totalPrice + extraPrice).toFixed(2)}
+                        </span>
                     </div>
                     {product.basePrice > 0 && (
-                        <div className="text-right text-xs text-gray-400 mt-1">Includes base price of {product.currency}{product.basePrice}</div>
+                        <div className="text-right text-xs text-gray-400 mt-1">
+                            Base price: {product.currency}{product.basePrice} per unit
+                        </div>
+                    )}
+                    {extraPrice > 0 && (
+                        <div className="text-right text-xs text-indigo-500 font-bold mt-1">
+                            + {product.currency}{extraPrice.toFixed(2)} sleeves add-on
+                        </div>
                     )}
                 </div>
 
@@ -185,9 +204,7 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                 <div className="space-y-10">
                     {product.attributes.map(attr => {
 
-                        // --- NEW COMPONENTS ---
-
-                        // 1. CHOOSE COLOR (Rounded Squares)
+                        // 1. CHOOSE COLOR
                         if (attr.type === 'color') {
                             return (
                                 <div key={attr.id} className="animate-fade-in-up">
@@ -213,7 +230,7 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                                                     title={opt.label}
                                                 >
                                                     {isSelected && (
-                                                        <Check size={14} className={`drop-shadow-sm ${['#ffffff', '#fff'].includes(opt.hex.toLowerCase()) ? 'text-black' : 'text-white'}`} strokeWidth={3} />
+                                                        <Check size={14} className={`drop-shadow-sm ${['#ffffff', '#fff', '#F5F5F5', '#f5f5f5'].includes(opt.hex.toLowerCase()) ? 'text-black' : 'text-white'}`} strokeWidth={3} />
                                                     )}
                                                 </button>
                                             )
@@ -223,7 +240,7 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                             )
                         }
 
-                        // 2. PRINTING METHOD (Cards)
+                        // 2. PRINTING METHOD
                         if (attr.type === 'printing-method') {
                             return (
                                 <div key={attr.id} className="animate-fade-in-up">
@@ -257,61 +274,14 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                             )
                         }
 
-                        // 3. DESIGN SOURCE (Radio + Upload)
-                        if (attr.type === 'design-source') {
-                            return (
-                                <div key={attr.id} className="animate-fade-in-up p-4 bg-gray-50 rounded-xl border border-gray-100">
-                                    <label className="font-bold text-gray-900 text-sm block mb-3 uppercase tracking-wide">{attr.label}</label>
-                                    <div className="space-y-3">
-                                        {attr.options.map(opt => {
-                                            const isSelected = selections[attr.id] === opt.id;
-                                            return (
-                                                <div key={opt.id}>
-                                                    <label className="flex items-center space-x-3 cursor-pointer group">
-                                                        <input
-                                                            type="radio"
-                                                            name={attr.id}
-                                                            checked={isSelected}
-                                                            onChange={() => selectOption(attr.id, opt.id)}
-                                                            className="w-5 h-5 text-indigo-600 focus:ring-indigo-500 border-gray-300"
-                                                        />
-                                                        <span className={`text-sm font-medium ${isSelected ? 'text-gray-900' : 'text-gray-600 group-hover:text-gray-800'}`}>
-                                                            {opt.label}
-                                                        </span>
-                                                    </label>
-
-                                                    {/* Upload Input logic */}
-                                                    {isSelected && opt.id === 'upload' && (
-                                                        <div className="mt-3 ml-8 animate-fade-in">
-                                                            <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-white hover:bg-gray-50 transition-colors">
-                                                                <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                                                    <Upload className="w-8 h-8 text-gray-400 mb-2" />
-                                                                    <p className="text-sm text-gray-500"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                                                                    <p className="text-xs text-gray-400">SVG, PNG, JPG or GIF (MAX. 800x800px)</p>
-                                                                </div>
-                                                                <input type="file" className="hidden" accept="image/*" onChange={handleFileUpload} />
-                                                            </label>
-                                                            {uploadedDesign && (
-                                                                <div className="mt-2 text-xs text-green-600 font-bold flex items-center gap-1">
-                                                                    <Check size={12} /> File Uploaded Successfully
-                                                                </div>
-                                                            )}
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            )
-                                        })}
-                                    </div>
-                                </div>
-                            )
-                        }
-
-                        // 4. PRINT AREAS (Grid)
+                        // 3. PRINT AREAS — BEFORE Design
                         if (attr.type === 'print-area') {
                             return (
                                 <div key={attr.id} className="animate-fade-in-up">
                                     <label className="font-bold text-gray-900 text-sm block mb-3 uppercase tracking-wide">{attr.label}</label>
-                                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+
+                                    {/* Main 3 area buttons */}
+                                    <div className="grid grid-cols-3 gap-2 mb-3">
                                         {attr.options.map(opt => {
                                             const isSelected = selections[attr.id] === opt.id;
                                             return (
@@ -331,11 +301,148 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                                             )
                                         })}
                                     </div>
+
+                                    {/* Extra Button */}
+                                    <button
+                                        onClick={() => setShowExtra(prev => !prev)}
+                                        className={`
+                                            flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-md border transition-all
+                                            ${showExtra
+                                                ? 'bg-indigo-600 text-white border-indigo-600'
+                                                : 'bg-white text-gray-600 border-gray-300 hover:border-indigo-400 hover:text-indigo-600'
+                                            }
+                                        `}
+                                    >
+                                        Extra
+                                        {showExtra ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                                    </button>
+
+                                    {/* Extra Sleeves Panel */}
+                                    {showExtra && (
+                                        <div className="mt-2 p-3 border border-indigo-100 rounded-lg bg-indigo-50/40 animate-fade-in space-y-2">
+                                            <label className="flex items-center gap-3 cursor-pointer group">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={extraLeftSleeve}
+                                                    onChange={e => setExtraLeftSleeve(e.target.checked)}
+                                                    className="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500 border-gray-300"
+                                                />
+                                                <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
+                                                    Left Sleeve <span className="text-indigo-600 font-bold">+$3</span>
+                                                </span>
+                                            </label>
+                                            <label className="flex items-center gap-3 cursor-pointer group">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={extraRightSleeve}
+                                                    onChange={e => setExtraRightSleeve(e.target.checked)}
+                                                    className="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500 border-gray-300"
+                                                />
+                                                <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
+                                                    Right Sleeve <span className="text-indigo-600 font-bold">+$3</span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    )}
+
+                                    {/* Upload Your Design — shown when any print area is selected */}
+                                    {isPrintAreaSelected && (
+                                        <div className="mt-4 animate-fade-in">
+                                            <p className="text-xs font-bold text-gray-700 uppercase tracking-wide mb-2">Upload Your Design</p>
+                                            <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-indigo-300 border-dashed rounded-lg cursor-pointer bg-white hover:bg-indigo-50/30 transition-colors">
+                                                <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                                    <Upload className="w-8 h-8 text-indigo-400 mb-2" />
+                                                    <p className="text-sm text-gray-600 font-semibold">Drag or Upload your design here</p>
+                                                    <p className="text-xs text-gray-400 mt-1">ONLY PNG FILE (MAX. 5MB)</p>
+                                                </div>
+                                                <input
+                                                    type="file"
+                                                    className="hidden"
+                                                    accept=".png,image/png"
+                                                    onChange={handleFileUpload}
+                                                />
+                                            </label>
+                                            {uploadError && (
+                                                <div className="mt-2 text-xs text-red-600 font-bold flex items-center gap-1">
+                                                    <AlertCircle size={12} /> {uploadError}
+                                                </div>
+                                            )}
+                                            {uploadedDesign && !uploadError && (
+                                                <div className="mt-2 text-xs text-green-600 font-bold flex items-center gap-1">
+                                                    <Check size={12} /> File Uploaded Successfully
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
                                 </div>
                             )
                         }
 
-                        // --- LEGACY COMPONENTS (Backward Compatibility) ---
+                        // 4. DESIGN SOURCE
+                        if (attr.type === 'design-source') {
+                            return (
+                                <div key={attr.id} className="animate-fade-in-up p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                    <label className="font-bold text-gray-900 text-sm block mb-3 uppercase tracking-wide">{attr.label}</label>
+                                    <div className="space-y-3">
+                                        {attr.options.map(opt => {
+                                            const isSelected = selections[attr.id] === opt.id;
+                                            return (
+                                                <div key={opt.id}>
+                                                    <label className="flex items-center space-x-3 cursor-pointer group">
+                                                        <input
+                                                            type="radio"
+                                                            name={attr.id}
+                                                            checked={isSelected}
+                                                            onChange={() => selectOption(attr.id, opt.id)}
+                                                            className="w-5 h-5 text-indigo-600 focus:ring-indigo-500 border-gray-300"
+                                                        />
+                                                        <span className={`text-sm font-medium ${isSelected ? 'text-gray-900' : 'text-gray-600 group-hover:text-gray-800'}`}>
+                                                            {opt.label}
+                                                            {opt.description && (
+                                                                <span className="ml-2 text-xs text-indigo-500 font-bold">{opt.description}</span>
+                                                            )}
+                                                        </span>
+                                                    </label>
+
+                                                    {/* Free Design Service: show reference upload */}
+                                                    {isSelected && opt.id === 'service' && (
+                                                        <div className="mt-3 ml-8 animate-fade-in">
+                                                            <p className="text-sm text-gray-700 font-medium mb-3">
+                                                                Upload Your sample or reference logo —{' '}
+                                                                <span className="text-indigo-600 font-bold">We design it for you.</span>
+                                                            </p>
+                                                            <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-white hover:bg-gray-50 transition-colors">
+                                                                <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                                                    <Upload className="w-8 h-8 text-gray-400 mb-2" />
+                                                                    <p className="text-sm text-gray-500"><span className="font-semibold">Click to upload</span> or drag and drop</p>
+                                                                    <p className="text-xs text-gray-400">ONLY PNG FILE (MAX. 5MB)</p>
+                                                                </div>
+                                                                <input
+                                                                    type="file"
+                                                                    className="hidden"
+                                                                    accept=".png,image/png"
+                                                                    onChange={handleReferenceUpload}
+                                                                />
+                                                            </label>
+                                                            {referenceError && (
+                                                                <div className="mt-2 text-xs text-red-600 font-bold flex items-center gap-1">
+                                                                    <AlertCircle size={12} /> {referenceError}
+                                                                </div>
+                                                            )}
+                                                            {uploadedReference && !referenceError && (
+                                                                <div className="mt-2 text-xs text-green-600 font-bold flex items-center gap-1">
+                                                                    <Check size={12} /> Reference Uploaded Successfully
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            )
+                                        })}
+                                    </div>
+                                </div>
+                            )
+                        }
 
                         // 5. IMAGE GRID (Legacy)
                         if (attr.type === 'image-grid') {
@@ -392,7 +499,7 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                             )
                         }
 
-                        // 6. RICH GRID (Legacy - e.g. Jacket Sizes/Types)
+                        // 6. RICH GRID (Legacy)
                         if (attr.type === 'rich-grid') {
                             return (
                                 <div key={attr.id}>
@@ -401,7 +508,6 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                                         {attr.options.map(opt => {
                                             const isSelected = selections[attr.id] === opt.id;
                                             const isDisabled = opt.disabled;
-
                                             return (
                                                 <div
                                                     key={opt.id}
@@ -443,7 +549,7 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                             )
                         }
 
-                        // 7. PILL / RADIO (Fallbacks)
+                        // 7. PILL / RADIO
                         if (attr.type === 'pill' || attr.type === 'radio') {
                             return (
                                 <div key={attr.id} className="mb-4">
@@ -477,14 +583,22 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                             )
                         }
 
-                        // 8. QUANTITY MATRIX (Preserved)
+                        // 8. QUANTITY MATRIX
                         if (attr.type === 'quantity-matrix') {
+                            // Obtener precio base de la primera opción sin priceMod
+                            const baseUnitPrice = attr.options.find(o => !o.priceMod)?.price || attr.options[0]?.price || 0;
                             return (
                                 <div key={attr.id} className="mb-4 pt-4 border-t">
-                                    <label className="font-bold text-gray-900 text-lg block mb-4">{attr.label}</label>
+                                    <div className="flex items-baseline justify-between mb-4">
+                                        <label className="font-bold text-gray-900 text-lg">{attr.label}</label>
+                                        <span className="text-xs text-gray-400 font-medium tracking-wide">
+                                            {product.currency}{baseUnitPrice.toFixed(2)}<span className="text-gray-300"> / unit</span>
+                                        </span>
+                                    </div>
                                     <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                                         {attr.options.map(opt => {
                                             const currentQty = selections[attr.id]?.[opt.id] || '';
+                                            const unitPrice = (opt.price || 0) + (opt.priceMod || 0);
                                             return (
                                                 <div key={opt.id} className="flex flex-col items-center">
                                                     <div className="font-medium text-gray-600 mb-1 text-xs">{opt.label}</div>
@@ -508,11 +622,12 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                                                         }}
                                                         className="w-full border border-gray-300 rounded p-2 text-center text-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all font-bold text-gray-900 bg-white shadow-sm"
                                                     />
-                                                    {opt.priceMod > 0 && (
-                                                        <div className="text-[10px] text-red-500 font-bold mt-1">
-                                                            +${opt.priceMod}
-                                                        </div>
-                                                    )}
+                                                    <div className="text-[10px] mt-1 font-medium text-gray-400 flex flex-col items-center leading-tight">
+                                                        <span>{product.currency}{unitPrice.toFixed(2)}</span>
+                                                        {opt.priceMod > 0 && (
+                                                            <span className="text-red-400">(+{product.currency}{opt.priceMod})</span>
+                                                        )}
+                                                    </div>
                                                 </div>
                                             )
                                         })}
@@ -559,7 +674,6 @@ function ProductConfigurator({ initialProduct, initialImage }) {
                 </div>
 
             </div>
-
 
         </div>
     )

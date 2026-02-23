@@ -1,10 +1,10 @@
 {
-    "id": "polo-shirt-001",
-    "sku": "POLO-PREMIUM-001",
-    "name": "Polo Premium Personalizado",
+    "id": "hoodie-001",
+    "sku": "HOODIE-PREMIUM-001",
+    "name": "Hoodie Premium Personalizado",
     "rating": 4.9,
     "reviews": 85,
-    "description": "Polos de alta calidad con bordado personalizado. Elige tus tallas y cantidades.",
+    "description": "Hoodies de alta calidad con diseño personalizado. Elige tus tallas y cantidades.",
     "basePrice": 0,
     "currency": "$",
     "attributes": [
@@ -14,63 +14,84 @@
             "type": "color",
             "options": [
                 {
-                    "id": "white",
-                    "label": "White",
-                    "hex": "#FFFFFF",
-                    "image": "https://customteesprint.com/wp-content/uploads/2026/01/Gildan-Softstyle-Custom-T-Shirt-White.jpeg",
+                    "id": "black",
+                    "label": "Black",
+                    "hex": "#1a1a1a",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Blend-Custom-Hoodie-Black.jpeg",
                     "priceMod": 0
                 },
                 {
-                    "id": "heather-grey",
-                    "label": "Heather Grey",
-                    "hex": "#9CA3AF",
-                    "image": "https://customteesprint.com/wp-content/uploads/2026/01/Gildan-Softstyle-Custom-T-Shirt-Heather-Grey.jpg",
+                    "id": "blue",
+                    "label": "Blue",
+                    "hex": "#2563EB",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Blend-Custom-Hoodie-Blue.jpeg",
                     "priceMod": 0
                 },
                 {
-                    "id": "metro-blue",
-                    "label": "Metro Blue",
-                    "hex": "#394F78",
-                    "image": "https://customteesprint.com/wp-content/uploads/2026/01/Gildan-Softstyle-Custom-T-Shirt-metro-blue.jpg",
+                    "id": "forest",
+                    "label": "Forest",
+                    "hex": "#228B22",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Blend-Custom-Hoodie-Forest.jpeg",
+                    "priceMod": 0
+                },
+                {
+                    "id": "garnet",
+                    "label": "Garnet",
+                    "hex": "#6D1A36",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Blend-Hoodie-Custom.jpg",
+                    "priceMod": 0
+                },
+                {
+                    "id": "gold",
+                    "label": "Gold",
+                    "hex": "#D4A017",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Blend-Custom-Hoodie-Gold.jpeg",
+                    "priceMod": 0
+                },
+                {
+                    "id": "gray",
+                    "label": "Gray",
+                    "hex": "#6B7280",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Blend-Custom-Hoodie-Gray.jpeg",
+                    "priceMod": 0
+                },
+                {
+                    "id": "green",
+                    "label": "Green",
+                    "hex": "#16A34A",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Blend-Custom-Hoodie-Green.jpeg",
+                    "priceMod": 0
+                },
+                {
+                    "id": "navy",
+                    "label": "Navy",
+                    "hex": "#1E3A5F",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Blend-Custom-Hoodie-Navy.jpeg",
                     "priceMod": 0
                 },
                 {
                     "id": "red",
                     "label": "Red",
                     "hex": "#DC2626",
-                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Cotton-Custom-T-Shirt-red.jpeg",
-                    "priceMod": 2
-                },
-                {
-                    "id": "yellow",
-                    "label": "Yellow",
-                    "hex": "#FCD34D",
-                    "image": "https://customteesprint.com/wp-content/uploads/2026/01/Gildan-Heavy-Cotton-Custom-T-Shirt-Yellow.jpeg",
-                    "priceMod": 0
-                },
-                {
-                    "id": "blue-steel",
-                    "label": "Blue Steel",
-                    "hex": "#607D8B",
-                    "image": "https://customteesprint.com/wp-content/uploads/2026/01/Gildan-Heavy-Cotton-Custom-T-Shirt-Blue-Steel.jpeg",
-                    "priceMod": 0
-                },
-                {
-                    "id": "sand",
-                    "label": "Sand",
-                    "hex": "#E5D0AC",
-                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Cotton-Custom-T-Shirt-Sand.jpeg",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Blend-Custom-Hoodie-Red.jpeg",
                     "priceMod": 0
                 },
                 {
                     "id": "safety-green",
                     "label": "Safety Green",
-                    "hex": "#DFFF00",
-                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Cotton-Custom-T-Shirt-Safety-Green.jpeg",
+                    "hex": "#AADC00",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Blend-Custom-Hoodie-Safety-Green.jpeg",
+                    "priceMod": 0
+                },
+                {
+                    "id": "white",
+                    "label": "White",
+                    "hex": "#FFFFFF",
+                    "image": "https://customteesprint.com/wp-content/uploads/2025/12/Gildan-Heavy-Blend-Custom-Hoodie-White.jpeg",
                     "priceMod": 0
                 }
             ],
-            "default": "white"
+            "default": "black"
         },
         {
             "id": "quantity-matrix",
@@ -80,38 +101,38 @@
                 {
                     "id": "S",
                     "label": "S",
-                    "price": 15.00,
+                    "price": 25.00,
                     "stock": 565
                 },
                 {
                     "id": "M",
                     "label": "M",
-                    "price": 15.00,
+                    "price": 25.00,
                     "stock": 1069
                 },
                 {
                     "id": "L",
                     "label": "L",
-                    "price": 15.00,
+                    "price": 25.00,
                     "stock": 1083
                 },
                 {
                     "id": "XL",
                     "label": "XL",
-                    "price": 15.00,
+                    "price": 25.00,
                     "stock": 935
                 },
                 {
                     "id": "2XL",
                     "label": "2XL",
-                    "price": 15.00,
+                    "price": 25.00,
                     "stock": 293,
                     "priceMod": 3.00
                 },
                 {
                     "id": "3XL",
                     "label": "3XL",
-                    "price": 15.00,
+                    "price": 25.00,
                     "stock": 141,
                     "priceMod": 3.00
                 }
@@ -139,25 +160,6 @@
                 }
             ],
             "default": "dtf"
-        },
-        {
-            "id": "design-source",
-            "label": "Design",
-            "type": "design-source",
-            "options": [
-                {
-                    "id": "upload",
-                    "label": "Upload Design",
-                    "priceMod": 0
-                },
-                {
-                    "id": "service",
-                    "label": "Free Design Service",
-                    "description": "+ Free Proof",
-                    "priceMod": 0
-                }
-            ],
-            "default": "upload"
         },
         {
             "id": "print-area",
@@ -190,27 +192,28 @@
                         "left": "30%",
                         "width": "40%"
                     }
-                },
-                {
-                    "id": "left-sleeve",
-                    "label": "Left Sleeve",
-                    "position": {
-                        "top": "35%",
-                        "left": "65%",
-                        "width": "20%"
-                    }
-                },
-                {
-                    "id": "right-sleeve",
-                    "label": "Right Sleeve",
-                    "position": {
-                        "top": "35%",
-                        "left": "15%",
-                        "width": "20%"
-                    }
                 }
             ],
             "default": "front"
+        },
+        {
+            "id": "design-source",
+            "label": "Design",
+            "type": "design-source",
+            "options": [
+                {
+                    "id": "upload",
+                    "label": "Upload Your Design",
+                    "priceMod": 0
+                },
+                {
+                    "id": "service",
+                    "label": "Free Design Service",
+                    "description": "+ Free Proof",
+                    "priceMod": 0
+                }
+            ],
+            "default": "upload"
         }
     ]
 }
